@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimating the Age of the Universe | Ryan Cattungal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            background-color: #1e293b;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        header {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(135deg, #0f172a, #172554);
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            color: white;
+        }
+
+        h2 {
+            color: #38bdf8;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .results {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 180px;
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .number {
+            font-size: 40px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .skill {
+            display: inline-block;
+            background-color: #334155;
+            color: #7dd3fc;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 6px;
+        }
+
+        .formula {
+            background-color: #0f172a;
+            padding: 20px;
+            text-align: center;
+            font-size: 25px;
+            border-radius: 8px;
+            color: #7dd3fc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1e293b;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/"><strong>Ryan Cattungal</strong></a>
+        <a href="/#projects">Back to Projects</a>
+    </nav>
+
+    <header>
+        <p style="color: #38bdf8;">
+            PROJECT 01 | SCIENTIFIC DATA ANALYSIS
+        </p>
+
+        <h1>Estimating the Age of the Universe</h1>
+
+        <p>
+            Applying Python, mathematics, and linear
+            regression to astronomical data.
+        </p>
+    </header>
+
+    <section>
+
+        <div class="results">
+            <div class="stat">
+                <div class="number">12.78</div>
+                Billion Years
+            </div>
+
+            <div class="stat">
+                <div class="number">23</div>
+                Galaxies Analyzed
+            </div>
+
+            <div class="stat">
+                <div class="number">76.59</div>
+                Hubble Constant (km/s/Mpc)
+            </div>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="card">
+            <h2>Project Overview</h2>
+
+            <p>
+                The objective of this project was to
+                estimate the age of the universe using
+                the relationship between the distance
+                of galaxies and their recession velocities.
+            </p>
+
+            <p>
+                Using astronomical data from 23 galaxies,
+                I applied linear regression to estimate
+                the Hubble constant and calculate an
+                approximate age of the universe.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Mathematical Foundation</h2>
+
+            <p>
+                Hubble's Law describes the relationship
+                between the recession velocity of a galaxy
+                and its distance from an observer.
+            </p>
+
+            <div class="formula">
+                v = H<sub>0</sub>d
+            </div>
+
+            <p>
+                The slope of this relationship represents
+                the Hubble constant. Its reciprocal provides
+                an approximate timescale for the expansion
+                of the universe.
+            </p>
+
+            <div class="formula">
+                Age &asymp; 1 / H<sub>0</sub>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Python Implementation</h2>
+
+            <p>
+                I used NumPy to organize galaxy distances
+                and velocities into arrays. I then used
+                Scikit-learn to fit a linear regression
+                model without an intercept.
+            </p>
+
+            <p>
+                After extracting the slope of the regression
+                model, I performed unit conversions to
+                calculate the estimated age of the universe
+                in billions of years.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Results and Limitations</h2>
+
+            <p>
+                The model produced an estimated age of
+                approximately 12.78 billion years.
+            </p>
+
+            <p>
+                This estimate is an approximation because
+                it uses a limited dataset and does not
+                account for changes in the expansion rate
+                of the universe over time.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Tools and Concepts</h2>
+
+            <span class="skill">Python</span>
+            <span class="skill">NumPy</span>
+            <span class="skill">Scikit-learn</span>
+            <span class="skill">Linear Regression</span>
+            <span class="skill">Mathematics</span>
+            <span class="skill">Data Analysis</span>
+        </div>
+
+        <div class="card">
+            <h2>Project Background</h2>
+
+            <p>
+                Originally developed as part of CSCI-C200
+                coursework at Indiana University Bloomington.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        Ryan Cattungal | 2026
+    </footer>
+
+</body>
+</html>
