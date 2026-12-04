@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RREF Calculator | Ryan Cattungal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        nav {
+            background: #1e293b;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #0f172a, #172554);
+        }
+
+        h1 {
+            color: white;
+            font-size: clamp(30px, 5vw, 48px);
+        }
+
+        h2 {
+            color: #38bdf8;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .matrix {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 500px;
+            margin: 25px auto;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 14px 5px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        input:focus {
+            outline: 2px solid #38bdf8;
+        }
+
+        .augmented {
+            border-left: 3px solid #38bdf8;
+        }
+
+        button, .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        button:hover, .button:hover {
+            background: #1d4ed8;
+        }
+
+        .controls {
+            text-align: center;
+        }
+
+        .output-cell {
+            background: #0f172a;
+            padding: 12px 4px;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+            color: #7dd3fc;
+            font-size: 18px;
+        }
+
+        .step {
+            border-bottom: 1px solid #334155;
+            padding: 15px 0;
+        }
+
+        .step-title {
+            color: #7dd3fc;
+            font-weight: bold;
+        }
+
+        #error {
+            color: #f87171;
+            text-align: center;
+        }
+
+        #classification {
+            color: #4ade80;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/"><strong>Ryan Cattungal</strong></a>
+        <a href="/#projects">Back to Projects</a>
+    </nav>
+
+    <header>
+        <p style="color: #38bdf8;">
+            PROJECT 02 | COMPUTATIONAL MATHEMATICS
+        </p>
+
+        <h1>Reduced Row Echelon Form Calculator</h1>
+
+        <p>
+            Solving systems of linear equations using
+            Gauss-Jordan elimination and exact fraction arithmetic.
+        </p>
+    </header>
+
+    <section>
+        <div class="card">
+            <h2>Enter Your Augmented Matrix</h2>
+
+            <p>
+                Enter integers, decimals, or fractions.
+                The final column represents the constants
+                in your system of equations.
+            </p>
+
+            <div class="matrix" id="inputMatrix"></div>
+
+            <div class="controls">
+                <button onclick="calculate()">Calculate RREF</button>
+                <button onclick="clearMatrix()">Clear</button>
+                <button onclick="loadExample()">Load Example</button>
+            </div>
+
+            <p id="error" role="alert"></p>
+        </div>
+
+        <div class="card" id="resultCard" hidden>
+            <h2>Reduced Row Echelon Form</h2>
+
+            <div class="matrix" id="resultMatrix"></div>
+
+            <p id="classification"></p>
+
+            <div id="solution"></div>
+        </div>
+
+        <div class="card" id="stepsCard" hidden>
+            <h2>Step-by-Step Row Operations</h2>
+            <div id="steps"></div>
+        </div>
+
+        <div class="card">
+            <h2>Project Overview</h2>
+
+            <p>
+                This project implements Gauss-Jordan
+                elimination to transform a 3x4 augmented
+                matrix into reduced row echelon form.
+                The calculator handles unique solutions,
+                infinitely many solutions, and
+                inconsistent systems.
+            </p>
+
+            <p>
+                Exact fraction arithmetic is used to
+                avoid floating-point rounding errors.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Mathematical Methodology</h2>
+
+            <p>The algorithm uses three elementary row operations:</p>
+
+            <ul>
+                <li>Interchange two rows.</li>
+                <li>Multiply a row by a nonzero scalar.</li>
+                <li>Add a multiple of one row to another.</li>
+            </ul>
+
+            <p>
+                Each pivot is normalized to one, and all
+                other entries in its column are eliminated.
+                This process continues until the matrix
+                reaches reduced row echelon form.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Python Implementation</h2>
+
+            <p>
+                The original algorithm was developed in
+                Python using the Fraction module.
+                A JavaScript implementation allows the
+                calculator to run directly in the browser.
+            </p>
+
+            <a class="button"
+               href="https://github.com/ryancattungal/ryancattungal.github.io/blob/main/projects/rref-calculator/rref.py"
+               target="_blank" rel="noopener">
+                View Python Source Code
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Ryan Cattungal. All rights reserved.
+    </footer>
+
+    <script>
+        function gcd(a, b) {
+            a = a < 0n ? -a : a;
+            b = b < 0n ? -b : b;
+
+            while (b !== 0n) {
+                [a, b] = [b, a % b];
+            }
+
+            return a;
+        }
+
+        class Fraction {
+            constructor(n, d = 1n) {
+                n = BigInt(n);
+                d = BigInt(d);
+
+                if (d === 0n) {
+                    throw new Error("Denominator cannot be zero.");
+                }
+
+                if (d < 0n) {
+                    n = -n;
+                    d = -d;
+                }
+
+                const g = gcd(n, d);
+                this.n = n / g;
+                this.d = d / g;
+            }
+
+            static parse(value) {
+                value = value.trim();
+
+                if (/^[+-]?\d+\/[+-]?\d+$/.test(value)) {
+                    const [n, d] = value.split("/");
+                    return new Fraction(BigInt(n), BigInt(d));
+                }
+
+                if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) {
+                    throw new Error("Enter valid integers, decimals, or fractions.");
+                }
+
+                if (value.includes(".")) {
+                    const negative = value.startsWith("-");
+                    const clean = value.replace(/^[+-]/, "");
+                    const [whole, decimal] = clean.split(".");
+
+                    let n = BigInt((whole || "0") + decimal);
+                    if (negative) n = -n;
+
+                    return new Fraction(
+                        n,
+                        10n ** BigInt(decimal.length)
+                    );
+                }
+
+                return new Fraction(BigInt(value));
+            }
+
+            sub(other) {
+                return new Fraction(
+                    this.n * other.d - other.n * this.d,
+                    this.d * other.d
+                );
+            }
+
+            mul(other) {
+                return new Fraction(
+                    this.n * other.n,
+                    this.d * other.d
+                );
+            }
+
+            div(other) {
+                return new Fraction(
+                    this.n * other.d,
+                    this.d * other.n
+                );
+            }
+
+            isZero() {
+                return this.n === 0n;
+            }
+
+            toString() {
+                return this.d === 1n
+                    ? String(this.n)
+                    : `${this.n}/${this.d}`;
+            }
+        }
+
+        function rref(matrix) {
+            const m = matrix.map(row => row.slice());
+            const steps = [];
+            let pivotRow = 0;
+
+            function record(operation) {
+                steps.push({
+                    operation: operation,
+                    matrix: m.map(row => row.slice())
+                });
+            }
+
+            for (let col = 0; col < 4 && pivotRow < 3; col++) {
+                let swapRow = pivotRow;
+
+                while (
+                    swapRow < 3 &&
+                    m[swapRow][col].isZero()
+                ) {
+                    swapRow++;
+                }
+
+                if (swapRow === 3) continue;
+
+                if (swapRow !== pivotRow) {
+                    [m[pivotRow], m[swapRow]] =
+                        [m[swapRow], m[pivotRow]];
+
+                    record(
+                        `Swap R${pivotRow + 1} and R${swapRow + 1}`
+                    );
+                }
+
+                const pivot = m[pivotRow][col];
+
+                if (pivot.toString() !== "1") {
+                    m[pivotRow] =
+                        m[pivotRow].map(v => v.div(pivot));
+
+                    record(
+                        `R${pivotRow + 1} divided by ${pivot}`
+                    );
+                }
+
+                for (let r = 0; r < 3; r++) {
+                    if (r !== pivotRow && !m[r][col].isZero()) {
+                        const factor = m[r][col];
+
+                        m[r] = m[r].map((v, j) =>
+                            v.sub(factor.mul(m[pivotRow][j]))
+                        );
+
+                        record(
+                            `R${r + 1} ← R${r + 1} − (${factor})R${pivotRow + 1}`
+                        );
+                    }
+                }
+
+                pivotRow++;
+            }
+
+            return { matrix: m, steps: steps };
+        }
+
+        function classify(m) {
+            const inconsistent = m.some(row =>
+                row.slice(0, 3).every(v => v.isZero()) &&
+                !row[3].isZero()
+            );
+
+            if (inconsistent) {
+                return {
+                    kind: "No solution",
+                    values: ["The system is inconsistent."]
+                };
+            }
+
+            const pivots = new Map();
+
+            m.forEach((row, r) => {
+                const c = row.slice(0, 3)
+                    .findIndex(v => !v.isZero());
+
+                if (c !== -1) pivots.set(c, r);
+            });
+
+            if (pivots.size === 3) {
+                return {
+                    kind: "Unique solution",
+                    values: [0, 1, 2].map(c =>
+                        `x${c + 1} = ${m[pivots.get(c)][3]}`
+                    )
+                };
+            }
+
+            const free = [0, 1, 2].filter(
+                c => !pivots.has(c)
+            );
+
+            const values = [0, 1, 2].map(c => {
+                if (!pivots.has(c)) {
+                    return `x${c + 1} is a free variable`;
+                }
+
+                const row = m[pivots.get(c)];
+                let expr = row[3].isZero()
+                    ? ""
+                    : row[3].toString();
+
+                for (const f of free) {
+                    const coef = new Fraction(
+                        -row[f].n, row[f].d
+                    );
+
+                    if (coef.isZero()) continue;
+
+                    const mag = new Fraction(
+                        coef.n < 0n ? -coef.n : coef.n,
+                        coef.d
+                    );
+
+                    const term =
+                        (mag.toString() === "1" ? "" : mag + "*")
+                        + `x${f + 1}`;
+
+                    if (!expr) {
+                        expr = (coef.n < 0n ? "-" : "") + term;
+                    } else {
+                        expr += (coef.n < 0n ? " - " : " + ") + term;
+                    }
+                }
+
+                return `x${c + 1} = ${expr || "0"}`;
+            });
+
+            return {
+                kind: "Infinitely many solutions",
+                values: values
+            };
+        }
+
+        function renderMatrix(element, matrix) {
+            element.innerHTML = "";
+
+            matrix.forEach(row => {
+                row.forEach((value, c) => {
+                    const cell = document.createElement("div");
+                    cell.className = "output-cell";
+
+                    if (c === 3) {
+                        cell.classList.add("augmented");
+                    }
+
+                    cell.textContent = value.toString();
+                    element.appendChild(cell);
+                });
+            });
+        }
+
+        function calculate() {
+            const error = document.getElementById("error");
+            const resultCard = document.getElementById("resultCard");
+            const stepsCard = document.getElementById("stepsCard");
+
+            error.textContent = "";
+            resultCard.hidden = true;
+            stepsCard.hidden = true;
+
+            try {
+                const matrix = [];
+
+                for (let r = 0; r < 3; r++) {
+                    const row = [];
+
+                    for (let c = 0; c < 4; c++) {
+                        const value = document.getElementById(
+                            `cell-${r}-${c}`
+                        ).value;
+
+                        row.push(Fraction.parse(value));
+                    }
+
+                    matrix.push(row);
+                }
+
+                const result = rref(matrix);
+                const solution = classify(result.matrix);
+
+                renderMatrix(
+                    document.getElementById("resultMatrix"),
+                    result.matrix
+                );
+
+                const classification =
+                    document.getElementById("classification");
+
+                classification.textContent = solution.kind;
+
+                classification.style.color =
+                    solution.kind === "No solution"
+                        ? "#f87171"
+                        : "#4ade80";
+
+                const solutionBox =
+                    document.getElementById("solution");
+
+                solutionBox.innerHTML = "";
+
+                solution.values.forEach(value => {
+                    const p = document.createElement("p");
+                    p.textContent = value;
+                    solutionBox.appendChild(p);
+                });
+
+                const stepsBox =
+                    document.getElementById("steps");
+
+                stepsBox.innerHTML = "";
+
+                if (result.steps.length === 0) {
+                    stepsBox.textContent =
+                        "The input matrix is already in RREF.";
+                }
+
+                result.steps.forEach((step, i) => {
+                    const wrapper = document.createElement("div");
+                    wrapper.className = "step";
+
+                    const title = document.createElement("p");
+                    title.className = "step-title";
+                    title.textContent =
+                        `Step ${i + 1}: ${step.operation}`;
+
+                    const grid = document.createElement("div");
+                    grid.className = "matrix";
+
+                    renderMatrix(grid, step.matrix);
+
+                    wrapper.appendChild(title);
+                    wrapper.appendChild(grid);
+                    stepsBox.appendChild(wrapper);
+                });
+
+                resultCard.hidden = false;
+                stepsCard.hidden = false;
+
+            } catch (err) {
+                error.textContent = err.message;
+            }
+        }
+
+        function setMatrix(matrix) {
+            for (let r = 0; r < 3; r++) {
+                for (let c = 0; c < 4; c++) {
+                    document.getElementById(
+                        `cell-${r}-${c}`
+                    ).value = matrix[r][c];
+                }
+            }
+
+            document.getElementById("resultCard").hidden = true;
+            document.getElementById("stepsCard").hidden = true;
+            document.getElementById("error").textContent = "";
+        }
+
+        function loadExample() {
+            setMatrix([
+                [2, 1, -1, 8],
+                [-3, -1, 2, -11],
+                [-2, 1, 2, -3]
+            ]);
+        }
+
+        function clearMatrix() {
+            setMatrix([
+                ["", "", "", ""],
+                ["", "", "", ""],
+                ["", "", "", ""]
+            ]);
+        }
+
+        const inputMatrix =
+            document.getElementById("inputMatrix");
+
+        ["x₁", "x₂", "x₃", "b"].forEach(label => {
+            const heading = document.createElement("div");
+            heading.textContent = label;
+            inputMatrix.appendChild(heading);
+        });
+
+        for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 4; c++) {
+                const input = document.createElement("input");
+                input.type = "text";
+                input.id = `cell-${r}-${c}`;
+                input.placeholder = "0";
+                input.setAttribute(
+                    "aria-label",
+                    `Row ${r + 1}, column ${c + 1}`
+                );
+
+                if (c === 3) {
+                    input.classList.add("augmented");
+                }
+
+                input.addEventListener("input", () => {
+                    document.getElementById("resultCard").hidden = true;
+                    document.getElementById("stepsCard").hidden = true;
+                    document.getElementById("error").textContent = "";
+                });
+
+                inputMatrix.appendChild(input);
+            }
+        }
+
+        loadExample();
+    </script>
+
+</body>
+</html>
