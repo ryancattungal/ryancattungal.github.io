@@ -107,7 +107,23 @@
             background-color: #1e293b;
             color: #94a3b8;
         }
+        .button {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+    margin-right: 10px;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #1d4ed8;
+}
     </style>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
 
 <body>
@@ -212,8 +228,36 @@
                 calculate the estimated age of the universe
                 in billions of years.
             </p>
-        </div>
+            <a class="button"
+   href="https://github.com/ryancattungal/ryancattungal.github.io/blob/main/projects/universe-age/universe_age.py"
+   target="_blank" rel="noopener">
+    View Source Code
+</a>
 
+<a class="button" href="universe_age.py" download>
+    Download Python File
+</a>
+        </div>
+<div class="card">
+    <h2>Regression Visualization</h2>
+
+    <p>
+        The scatter plot below shows the relationship
+        between galaxy distance and recession velocity.
+        The regression line represents Hubble's Law.
+        Hover over individual galaxies to explore
+        their measurements.
+    </p>
+
+    <div id="galaxyPlot" style="width: 100%; height: 450px;"></div>
+
+    <p>
+        Although the observations do not perfectly follow
+        the regression line, the data demonstrates a
+        positive relationship between galaxy distance
+        and recession velocity.
+    </p>
+</div>
         <div class="card">
             <h2>Results and Limitations</h2>
 
@@ -255,6 +299,123 @@
     <footer>
         Ryan Cattungal | 2026
     </footer>
+
+<script>
+    const galaxies = [
+        ['NGC0925', 664, 9.16],
+        ['NGC1326A', 1794, 16.14],
+        ['NGC1365', 1594, 17.95],
+        ['NGC1425', 1473, 21.88],
+        ['NGC2403', 278, 3.22],
+        ['NGC2541', 714, 11.22],
+        ['NGC2090', 882, 11.75],
+        ['NGC3031', 80, 3.63],
+        ['NGC3198', 772, 13.8],
+        ['NGC3351', 642, 10.0],
+        ['NGC3368', 768, 10.52],
+        ['NGC3621', 609, 6.64],
+        ['NGC4321', 1433, 15.21],
+        ['NGC4414', 619, 17.7],
+        ['NGC4496A', 1424, 14.86],
+        ['NGC4548', 1384, 16.22],
+        ['NGC4535', 1444, 15.78],
+        ['NGC4536', 1423, 14.93],
+        ['NGC4639', 1403, 21.98],
+        ['NGC4725', 1103, 12.36],
+        ['IC4182', 318, 4.49],
+        ['NGC5253', 232, 3.15],
+        ['NGC7331', 999, 14.72]
+    ];
+
+    const distances = galaxies.map(g => g[2]);
+    const velocities = galaxies.map(g => g[1]);
+    const names = galaxies.map(g => g[0]);
+
+    const hubbleConstant =
+        distances.reduce((sum, d, i) =>
+            sum + d * velocities[i], 0) /
+        distances.reduce((sum, d) =>
+            sum + d * d, 0);
+
+    const galaxyPoints = {
+        x: distances,
+        y: velocities,
+        text: names,
+        mode: 'markers',
+        type: 'scatter',
+        name: 'Galaxy Data',
+
+        marker: {
+            color: '#38bdf8',
+            size: 10,
+            opacity: 0.85
+        },
+
+        hovertemplate:
+            '<b>%{text}</b><br>' +
+            'Distance: %{x} Mpc<br>' +
+            'Velocity: %{y} km/s' +
+            '<extra></extra>'
+    };
+
+    const regressionLine = {
+        x: [0, 25],
+        y: [0, 25 * hubbleConstant],
+        mode: 'lines',
+        name: 'Regression Line',
+
+        line: {
+            color: '#f472b6',
+            width: 3
+        }
+    };
+
+    const layout = {
+        title: 'Galaxy Distance vs. Recession Velocity',
+
+        paper_bgcolor: '#1e293b',
+        plot_bgcolor: '#0f172a',
+
+        font: {
+            color: '#e2e8f0',
+            family: 'Arial'
+        },
+
+        xaxis: {
+            title: 'Distance (Mpc)',
+            gridcolor: '#334155',
+            range: [0, 25]
+        },
+
+        yaxis: {
+            title: 'Velocity (km/s)',
+            gridcolor: '#334155',
+            range: [0, 2100]
+        },
+
+        legend: {
+            orientation: 'h',
+            y: -0.25
+        },
+
+        margin: {
+            l: 65,
+            r: 20,
+            t: 60,
+            b: 100
+        }
+    };
+
+    Plotly.newPlot(
+        'galaxyPlot',
+        [galaxyPoints, regressionLine],
+        layout,
+        {
+            responsive: true,
+            displaylogo: false
+        }
+    );
+</script>
 
 </body>
 </html>
