@@ -1,19 +1,185 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Ryan Cattungal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryan Cattungal | Portfolio</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        nav {
+            background-color: #1e293b;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        header {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(135deg, #0f172a, #172554);
+        }
+
+        h1 {
+            font-size: clamp(36px, 7vw, 60px);
+            color: white;
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            color: #7dd3fc;
+            font-size: 22px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .button:hover {
+            background-color: #1d4ed8;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .skill {
+            display: inline-block;
+            background-color: #334155;
+            color: #7dd3fc;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1e293b;
+            color: #94a3b8;
+        }
+
+        footer a {
+            color: #38bdf8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Ryan Cattungal</h1>
-    <p>Business Intelligence and Data Science</p>
-    <p>Indiana University Bloomington</p>
 
-    <h2>About Me</h2>
-    <p>I am interested in finance, technology,
-       and data analytics.</p>
+    <nav>
+        <div class="logo">RC.</div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+        </div>
+    </nav>
 
-    <h2>My Projects</h2>
-    <p>Coming soon!</p>
+    <header id="home">
+        <p style="color: #38bdf8;">
+            WELCOME TO MY PORTFOLIO
+        </p>
+
+        <h1>Ryan Cattungal</h1>
+
+        <p class="subtitle">
+            Business Intelligence & Data Science
+        </p>
+
+        <p>Indiana University Bloomington</p>
+
+        <a class="button" href="#projects">
+            View My Projects
+        </a>
+    </header>
+
+    <section id="about">
+        <div class="card">
+            <h2>About Me</h2>
+
+            <p>
+                I am a Business Intelligence and Data
+                Science student at Indiana University
+                interested in the intersection of
+                finance, technology, and data analytics.
+            </p>
+
+            <h2>Skills & Interests</h2>
+
+            <span class="skill">Python</span>
+            <span class="skill">SQL</span>
+            <span class="skill">Excel</span>
+            <span class="skill">Finance</span>
+            <span class="skill">Data Analytics</span>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+
+        <div class="card">
+            <h3>Projects coming soon!</h3>
+            <p>Currently learning, building and exploring.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Ryan Cattungal | 2026</p>
+
+        <a href="https://github.com/ryancattungal">
+            My GitHub
+        </a>
+    </footer>
+
 </body>
 </html>
